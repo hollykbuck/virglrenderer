@@ -154,7 +154,8 @@ npt_shared_export_handle(struct npt_context *ctx, uint64_t blob_id,
    if (!npt_context_register_pending_blob(ctx, blob_id,
                                           NPT_SHARED_FD_TYPE, fd,
                                           export_size,
-                                          export_virgl_format)) {
+                                          export_virgl_format,
+                                          desc->drm_modifier)) {
       close(fd);
       return NPT_E_FAIL;
    }
